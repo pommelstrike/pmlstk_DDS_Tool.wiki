@@ -1,309 +1,337 @@
-# User Guide for Pommelstrike's DDS Tool Blender Addon
+# Pommelstrike's DDS Tool User Documentation
 
-This comprehensive guide provides detailed instructions for using the Pommelstrike's DDS Tool, a Blender addon designed for decomposing DDS textures into channel-specific TGA files and composing TGA/PNG files back into DDS formats. It supports various texture types, channel adjustments, and conversions, particularly for game development workflows like those in Baldur's Gate 3 or Unreal Engine. The addon is accessible via the Properties panel in both Texture and Material contexts.
+**Author:** Pommelstrike  
+**Version:** 3.6.42  
+**Blender Compatibility:** 4.1.1  
+**Description:** A Blender addon for decomposing DDS textures into TGA channels, composing TGA/PNG files into DDS formats, converting ORM/ARM/M textures to PM DDS with adjustments, and more. Supports various suffixes like _NM, _PM, _BM, _D, _GM, _BMA, _MSK, and _MSKcloth.  
+**Download/Links:** [Patreon](https://www.patreon.com/pommelstrike), [DirectXTex GitHub](https://github.com/microsoft/DirectXTex/releases)
+
+---
 
 ## Table of Contents
 
 1. [Introduction](#1-introduction)
-   1.1 [Purpose and Key Features](#11-purpose-and-key-features)
-   1.2 [Supported Formats and Dependencies](#12-supported-formats-and-dependencies)
-2. [Installation](#2-installation)
-   1.1 [Prerequisites](#21-prerequisites)
-   1.2 [Addon Installation Steps](#22-addon-installation-steps)
-3. [Overview of Panels](#3-overview-of-panels)
-   1.1 [Panel Locations](#31-panel-locations)
-   1.2 [UI Elements and Properties](#32-ui-elements-and-properties)
+   1.1 [Overview](#11-overview)
+   1.2 [Key Features](#12-key-features)
+   1.3 [Supported File Types and Formats](#13-supported-file-types-and-formats)
+2. [Installation and Setup](#2-installation-and-setup)
+   2.1 [Installing the Addon](#21-installing-the-addon)
+   2.2 [Dependencies](#22-dependencies)
+   2.3 [Configuring Paths](#23-configuring-paths)
+3. [User Interface Overview](#3-user-interface-overview)
+   3.1 [Panels](#31-panels)
+   3.2 [Buttons and Operators](#32-buttons-and-operators)
+   3.3 [Properties and Adjustments](#33-properties-and-adjustments)
 4. [Decompose DDS Channels to TGA](#4-decompose-dds-channels-to-tga)
-   1.1 [Description and Purpose](#41-description-and-purpose)
-   1.2 [Input Requirements](#42-input-requirements)
-   1.3 [Usage Steps with Examples](#43-usage-steps-with-examples)
-   1.4 [Output Details](#44-output-details)
-   1.5 [Technical Notes](#45-technical-notes)
+   4.1 [Purpose](#41-purpose)
+   4.2 [Inputs](#42-inputs)
+   4.3 [Workflow](#43-workflow)
+   4.4 [Outputs](#44-outputs)
+   4.5 [Examples](#45-examples)
+   4.6 [Troubleshooting](#46-troubleshooting)
 5. [Compose DDS](#5-compose-dds)
-   1.1 [Description and Purpose](#51-description-and-purpose)
-   1.2 [Input Requirements](#52-input-requirements)
-   1.3 [Usage Steps with Examples](#53-usage-steps-with-examples)
-   1.4 [Output Details](#54-output-details)
-   1.5 [Technical Notes](#55-technical-notes)
-6. [UNREAL ENGINE SWIZZLER (ORM/ARM to PM)](#6-unreal-engine-swizzler-ormarm-to-pm)
-   1.1 [Description and Purpose](#61-description-and-purpose)
-   1.2 [Input Requirements](#62-input-requirements)
-   1.3 [Usage Steps with Examples](#63-usage-steps-with-examples)
-   1.4 [Output Details](#64-output-details)
-   1.5 [Technical Notes](#65-technical-notes)
-   1.6 [Buttons and Popups Related](#66-buttons-and-popups-related)
+   5.1 [Purpose](#51-purpose)
+   5.2 [Inputs](#52-inputs)
+   5.3 [Workflow](#53-workflow)
+   5.4 [Outputs](#54-outputs)
+   5.5 [Examples](#55-examples)
+   5.6 [Troubleshooting](#56-troubleshooting)
+6. [UNREAL ENGINE SWIZZLER (Convert ORM/ARM to PM)](#6-unreal-engine-swizler-convert-ormarm-to-pm)
+   6.1 [Purpose](#61-purpose)
+   6.2 [Inputs](#62-inputs)
+   6.3 [Workflow](#63-workflow)
+   6.4 [Outputs](#64-outputs)
+   6.5 [Examples](#65-examples)
+   6.6 [Troubleshooting](#66-troubleshooting)
 7. [DDC - Document Channel Compose](#7-ddc---document-channel-compose)
-   1.1 [Description and Purpose](#71-description-and-purpose)
-   1.2 [Input Requirements](#72-input-requirements)
-   1.3 [Usage Steps with Examples](#73-usage-steps-with-examples)
-   1.4 [Output Details](#74-output-details)
-   1.5 [Technical Notes](#75-technical-notes)
-8. [Additional Features](#8-additional-features)
-   1.1 [Info Popups](#81-info-popups)
-   1.2 [Channel Adjustments](#82-channel-adjustments)
-   1.3 [External Links and Console Access](#83-external-links-and-console-access)
-9. [Troubleshooting and Support](#9-troubleshooting-and-support)
-   1.1 [Common Issues and Solutions](#91-common-issues-and-solutions)
-   1.2 [Best Practices](#92-best-practices)
-   1.3 [Support Resources](#93-support-resources)
+   7.1 [Purpose](#71-purpose)
+   7.2 [Inputs](#72-inputs)
+   7.3 [Workflow](#73-workflow)
+   7.4 [Outputs](#74-outputs)
+   7.5 [Examples](#75-examples)
+   7.6 [Troubleshooting](#76-troubleshooting)
+8. [Channel Adjustments](#8-channel-adjustments)
+   8.1 [Overview](#81-overview)
+   8.2 [Metallic Adjust](#82-metallic-adjust)
+   8.3 [Roughness Adjust](#83-roughness-adjust)
+   8.4 [AO Adjust](#84-ao-adjust)
+9. [Supported Features and Naming Conventions](#9-supported-features-and-naming-conventions)
+   9.1 [Suffix Keywords](#91-suffix-keywords)
+   9.2 [Compression Formats](#92-compression-formats)
+   9.3 [Skin Textures Mapping](#93-skin-textures-mapping)
+10. [Troubleshooting and Error Handling](#10-troubleshooting-and-error-handling)
+    10.1 [Common Errors](#101-common-errors)
+    10.2 [Debugging Tips](#102-debugging-tips)
+    10.3 [Logs and Reports](#103-logs-and-reports)
+11. [Advanced Usage and Tips](#11-advanced-usage-and-tips)
+    11.1 [Progress Bars](#111-progress-bars)
+    11.2 [Versioned Output Directories](#112-versioned-output-directories)
+    11.3 [Best Practices](#113-best-practices)
+12. [Frequently Asked Questions (FAQ)](#12-frequently-asked-questions-faq)
+13. [Credits and Support](#13-credits-and-support)
 
 ---
 
 ## 1. Introduction
 
-### 1.1 Purpose and Key Features
-Pommelstrike's DDS Tool is a powerful Blender addon tailored for texture artists and game developers working with DDS (DirectDraw Surface) files. It streamlines the process of breaking down complex DDS textures into individual greyscale TGA channels for editing and recombining them into optimized DDS formats. Key features include:
-- **Decomposition**: Split DDS files into TGA channels, with custom naming for easy identification.
-- **Composition**: Reassemble TGA/PNG files into DDS with appropriate compression (e.g., BC1_UNORM for _PM textures).
-- **Conversions**: Swizzle ORM/ARM textures to PM format with adjustable multipliers for Metallic, Roughness, and Ambient Occlusion (AO).
-- **Channel-Based Compose**: Automatically detect and compose textures from channel-specific files (e.g., _metallic.png, _roughness.png).
-- **Progress Tracking**: Built-in progress bars for batch operations, with debug logging to a report.txt file.
-- **Flexibility**: Supports various suffixes like _NM, _PM, _BM, _MSK, _GM, _BMA, _MSKcloth, _CLEA, _HMVY, _ORM, _ARM, and _M, with special handling for skin textures and normal maps.
-- **No Internet Required**: Fully offline tool, relying on local files and texconv.exe.
+### 1.1 Overview
+Pommelstrike's DDS Tool is a powerful Blender addon designed for texture artists and developers working with DDS (DirectDraw Surface) files, particularly in game development contexts like Baldur's Gate 3 or Unreal Engine workflows. It facilitates the decomposition of DDS textures into editable TGA channels, recomposition from TGA/PNG sources, and conversion between texture formats (e.g., ORM to PM) with customizable adjustments. The tool integrates seamlessly into Blender's Properties panels (Texture and Material contexts) and leverages external tools like texconv.exe for DDS conversion.
 
-This tool is ideal for workflows involving texture optimization, modding (e.g., for Baldur's Gate 3), or preparing assets for engines like Unreal Engine.
+This addon emphasizes efficiency, with features like progress bars, automatic versioning of output directories, and detailed logging to a `report.txt` file for tracking operations.
 
-### 1.2 Supported Formats and Dependencies
-- **Input Formats**: DDS for decomposition; TGA and PNG for composition and conversions.
-- **Output Formats**: TGA (greyscale) for decomposition; DDS for composition and conversions.
-- **Dependencies**:
-  - **texconv.exe**: A command-line tool from Microsoft's DirectXTex for DDS conversion. Default path is set to the Baldur's Gate 3 Toolkit directory (e.g., `C:\SteamLibrary\steamapps\common\Baldurs Gate 3 Toolkit\texconv.exe`). Download from the [DirectXTex GitHub releases](https://github.com/microsoft/DirectXTex/releases) if needed.
-  - **Blender**: Version 4.1.1 or compatible.
-- **Compression Formats**: Automatically applies based on suffix (see Table 1).
-- **File Naming Conventions**: Inputs must end with specific suffixes (e.g., _NM.dds). Outputs preserve base names with added suffixes (e.g., base_PM.DDS).
+### 1.2 Key Features
+- **Decomposition:** Split DDS files into greyscale TGA files based on suffixes (e.g., _NM for normal maps).
+- **Composition:** Convert TGA/PNG files back into DDS with appropriate compression (e.g., BC1_UNORM for _PM).
+- **Swizzling:** Convert ORM/ARM/M textures to PM format with channel reordering and multipliers.
+- **Channel-Based Compose:** Assemble textures from individual channel files (e.g., ao, metallic, roughness).
+- **Adjustments:** Apply multipliers to metallic, roughness, and AO channels during composition.
+- **Progress Tracking:** Real-time progress bars and error reporting.
+- **Versioning:** Automatic creation of versioned output folders (e.g., split-output_V1).
+- **Logging:** Generate `report.txt` in output directories for operation summaries.
+- **UI Integration:** Accessible via dedicated panels in Blender's Properties window.
 
-| Suffix       | Compression Format | Notes |
-|--------------|--------------------|-------|
-| _PM          | BC1_UNORM          | RGB channels; efficient for PBR maps. |
-| _MSK         | BC1_UNORM          | Mask textures. |
-| _MSKcloth    | BC1_UNORM          | Cloth-specific masks. |
-| _BM / _D     | BC3_UNORM          | Allows alpha blending for diffuse/albedo. |
-| _NM / _N     | BC3_UNORM          | Normal maps with optional OpenGL inversion. |
-| _BMA         | BC3_UNORM          | With alpha. |
-| _CLEA / _HMVY| BC3_UNORM          | Skin textures. |
-| _GM          | BC3_UNORM          | Emissive/glow maps. |
+### 1.3 Supported File Types and Formats
+- **Inputs:** DDS (for decomposition), TGA/PNG (for composition/swizzling).
+- **Outputs:** TGA (decomposed channels), DDS (composed/swizzled), PNG (temporary intermediates).
+- **Compression:** BC1_UNORM (for _PM, _MSK), BC3_UNORM (for _BM, _NM, etc.), handled via texconv.exe.
+- **Resolutions:** Supports any resolution, but images must match within groups for composition.
+
+| File Type | Usage | Notes |
+|-----------|-------|-------|
+| DDS | Input for decomposition; output for composition/swizzling. | Required for splitting channels. |
+| TGA | Output for decomposed channels; input for composition. | Greyscale for single channels. |
+| PNG | Input for composition/swizzling; temporary for processing. | Supports RGB/RGBA. |
 
 ---
 
-## 2. Installation
+## 2. Installation and Setup
 
-### 2.1 Prerequisites
-- **Blender**: Ensure you have Blender 4.1.1 installed. The addon is compatible with this version.
-- **texconv.exe**: Locate or download texconv.exe. If using Baldur's Gate 3, it's included in the Toolkit.
-- **Permissions**: Ensure write access to input/output directories to avoid path errors.
-- **No Special Hardware**: Runs on standard PCs, but large batches may benefit from more RAM/CPU.
-
-### 2.2 Addon Installation Steps
-1. Download the addon's `__init__.py` file (provided as the script).
+### 2.1 Installing the Addon
+1. Download the addon script (`__init__.py`).
 2. In Blender, go to **Edit > Preferences > Add-ons**.
-3. Click **Install...** and select the `__init__.py` file.
-4. Enable the addon by checking the box next to "Pommelstrike's DDS Tool".
-5. Restart Blender if prompted.
-6. The panels will appear in the Properties window under Texture and Material tabs.
+3. Click **Install...** and select the script.
+4. Enable the addon: Search for "Pommelstrike's DDS Tool" and check the box.
+5. Restart Blender if necessary. The panels will appear in the **Properties** window under Texture and Material contexts.
 
-**Tip**: If texconv.exe is not at the default path, update the "Texconv Path" property in the panel to your custom location.
+### 2.2 Dependencies
+- **Blender:** Version 4.1.1 or compatible.
+- **texconv.exe:** Required for DDS conversion. Download from [DirectXTex GitHub](https://github.com/microsoft/DirectXTex/releases). It's bundled with tools like the Baldur's Gate 3 Toolkit.
+- **Python Modules:** Relies on Blender's built-in modules (e.g., `bpy`, `glob`, `subprocess`).
+
+### 2.3 Configuring Paths
+- **Texconv Path:** In the addon panel, set the path to `texconv.exe` (e.g., `C:\SteamLibrary\steamapps\common\Baldurs Gate 3 Toolkit\texconv.exe`). This is mandatory for composition and swizzling operations.
+- **Input Folders:** Specify decompose/compose folders via the UI properties (e.g., `dds_decompose_folder` for source DDS files).
 
 ---
 
-## 3. Overview of Panels
+## 3. User Interface Overview
 
-### 3.1 Panel Locations
-The addon adds panels to:
-- **Properties > Texture**: For texture-related operations.
-- **Properties > Material**: Identical layout for material-focused workflows.
-Both panels share the same functionality and are titled "Pommelstrike DDS COMPOSE/DECOMPOSE TOOL".
+### 3.1 Panels
+The addon adds two identical panels: **Pommelstrike DDS COMPOSE/DECOMPOSE TOOL** in the **Properties** window, under **Texture** and **Material** contexts. These contain all buttons, properties, and informational text.
 
-### 3.2 UI Elements and Properties
-- **Buttons**:
-  - DDS Suffix Export Preset info: Opens a popup listing compression formats.
-  - Decompose DDS Channels to TGA: Splits DDS into TGA channels.
-  - Compose DDS: Converts TGA/PNG to DDS.
-  - UNREAL ENGINE SWIZZLER: Converts ORM/ARM to PM with adjustments.
-  - ORM/ARM to PM Info: Popup explaining conversion.
-  - DDC - Document Channel Compose: Composes from channel files.
-- **Folders**:
-  - Decompose Folder: Directory containing DDS files for splitting.
-  - Compose Folder: Directory with TGA/PNG files for composing.
-- **Adjustments** (in a boxed sub-panel):
-  - Metallic Adjust: Multiplier (0.0-2.0, default 1.0).
-  - Roughness Adjust: Multiplier (0.0-2.0, default 1.0).
-  - AO Adjust: Multiplier (0.0-2.0, default 1.0).
-- **Texconv Path**: File path to texconv.exe.
-- **Links**: DirectXTex GitHub and Patreon.
-- **Console Toggle**: Opens Blender's system console for debug output.
+### 3.2 Buttons and Operators
+- **DDS Suffix Export Preset info:** Opens a popup with compression details for suffixes.
+- **Decompose DDS Channels to TGA:** Splits DDS into TGA channels.
+- **Compose DDS:** Converts TGA/PNG to DDS.
+- **UNREAL ENGINE SWIZZLER:** Converts ORM/ARM/M to PM DDS.
+- **ORM/ARM to PM Info:** Popup explaining the swizzling process.
+- **DDC - Document Channel Compose:** Composes from channel files (e.g., ao.png, metallic.png).
+- **View System Console:** Toggles Blender's console for debug output.
+- Links to Patreon and GitHub.
 
-The UI uses word-wrapping for long text and organizes elements logically for ease of use.
+### 3.3 Properties and Adjustments
+- **Decompose Folder:** Directory containing DDS files to split.
+- **Compose Folder:** Directory with TGA/PNG files to convert.
+- **Channel Adjustments:** Sliders for Metallic, Roughness, and AO multipliers (0.0 to 2.0, default 1.0).
 
 ---
 
 ## 4. Decompose DDS Channels to TGA
 
-### 4.1 Description and Purpose
-This operator splits DDS textures into individual greyscale TGA files, one per channel (R, G, B, A). It's useful for editing specific channels (e.g., isolating roughness in a PM texture) and supports custom mappings for skin textures and other types.
+### 4.1 Purpose
+Decomposes DDS textures into individual greyscale TGA files for each channel, enabling manual editing. Supports custom naming based on suffixes (e.g., _NM splits into R, G, B, A as Nrm_R, etc.).
 
-### 4.2 Input Requirements
-- **Folder**: "Decompose Folder" – A directory containing DDS files (e.g., `C:\Textures\Input\`).
-- **File Types**: DDS files only (e.g., `character_NM.dds`).
-- **Suffixes**: Supports _NM/_N, _PM, _BM/_D, _GM, _BMA, _MSK, _MSKcloth, _CLEA, _HMVY. Files without matching suffixes are skipped.
-- **Naming**: Base name + suffix (e.g., `texture_NM.dds`).
-- **Resolution**: Any, but must be loadable in Blender.
+### 4.2 Inputs
+- **Directory:** A folder with DDS files (e.g., `C:\Textures\Input\`).
+- **Files:** DDS images with supported suffixes (see Table in Section 9.1).
+- **Suffixes:** _NM/_N (normal maps), _PM (PBR metallic), _BM/_D (base color/opacity), _MSKcloth (mask), _GM (emissive), _CLEA/_HMVY (skin textures).
 
-### 4.3 Usage Steps with Examples
-1. Set the "Decompose Folder" to a directory with DDS files.
-2. Click "Decompose DDS Channels to TGA".
-3. Monitor progress in the progress bar and console.
-4. **Example**: Input folder contains `skin_HMVY.dds` (RGBA skin texture).
-   - Outputs: `skin_L0_HMVY_Red_Hemo.tga`, `skin_L1_HMVY_Grn_Mela.tga`, etc. (based on HMVY mapping).
-5. **Another Example**: `material_PM.dds` (RGB PM texture).
-   - Outputs: `material_PM_R_Metallic.tga`, `material_PM_G_Roughness.tga`, `material_PM_B_Ambient_Occlusion.tga`.
+### 4.3 Workflow
+1. Set the **Decompose Folder** path.
+2. Click **Decompose DDS Channels to TGA**.
+3. Monitor the progress bar and console for updates.
+4. Operations are logged to `report.txt` in the output directory.
 
-### 4.4 Output Details
-- **Directory**: Versioned subfolder (e.g., `split-output_V1`) in the input directory.
-- **Files**: Greyscale TGA files (e.g., 1024x1024 resolution preserved).
-- **Naming**: Base name + channel description (e.g., `base_Nrm_R.tga` for _NM).
-- **Report**: `report.txt` logs processing details, including timestamps and errors.
+### 4.4 Outputs
+- **Directory:** Versioned folder (e.g., `split-output_V1`) containing TGA files and `report.txt`.
+- **Files:** Greyscale TGA per channel, named as `{base}_{channel}.tga` (e.g., `texture_NM_Nrm_R.tga`).
+- **Formats:** TGA (TARGA) for all outputs.
 
-### 4.5 Technical Notes
-- **Channel Mapping**: See Table 2 for skin textures. For _NM, rearranges to [0, G, B, R] with optional G inversion for OpenGL normals.
-- **Compression**: None applied; outputs are uncompressed TGA.
-- **Duplicates**: Skipped with logging.
-- **Errors**: Logged if files can't load (e.g., corrupted DDS); images removed from Blender after processing.
+### 4.5 Examples
+- **Input:** `armor_NM.dds` (RGBA normal map).
+- **Output:** `armor_NM_Nrm_R.tga`, `armor_NM_Nrm_G.tga`, `armor_NM_Nrm_B.tga`, `armor_NM_Nrm_A.tga`.
+- **Skin Texture:** `skin_HMVY.dds` → `skin_L0_HMVY_Red_Hemo.tga`, etc. (based on MAPPING).
 
-| Skin Suffix | R Channel | G Channel | B Channel | A Channel |
-|-------------|-----------|-----------|-----------|-----------|
-| HMVY        | L0_HMVY_Red_Hemo | L1_HMVY_Grn_Mela | L2_HMVY_Blu_Vein | L3_HMVY_Alpha_Yellow |
-| CLEA        | L4_CLEA_Red_Cavity | L5_CLEA_Grn_Brows | L6_CLEA_Blu_Lips | A0_CLEA_Alpha |
-| MSK         | L7_MSK_Red_horns_nail | L8_MSK_Grn_Pigment | L9_MSK_Blu_TearLip | N/A |
+### 4.6 Troubleshooting
+- **No DDS files:** Ensure the directory contains `.dds` files.
+- **Unsupported suffix:** Check logs; only listed suffixes are processed.
+- **Load errors:** Verify DDS integrity; Blender may fail on corrupted files.
 
 ---
 
 ## 5. Compose DDS
 
-### 5.1 Description and Purpose
-Recombines TGA or PNG files into DDS format using texconv.exe, applying compression based on suffix. Ideal for batch-converting edited channels back to optimized DDS.
+### 5.1 Purpose
+Converts TGA/PNG files into DDS format using texconv.exe, applying adjustments for _PM textures and normal processing for _NM.
 
-### 5.2 Input Requirements
-- **Folder**: "Compose Folder" – Directory with TGA/PNG files (e.g., `C:\Textures\Compose\`).
-- **File Types**: TGA or PNG (e.g., `texture_PM_R_Metallic.tga`).
-- **Suffixes**: _PM, _MSK, _MSKcloth, _BM, _D, _NM, _N, _BMA, _CLEA, _HMVY.
-- **Naming**: Base name + suffix (e.g., `model_PM.png`).
-- **Duplicates**: Only unique base names processed; extras logged as skipped.
+### 5.2 Inputs
+- **Directory:** Folder with TGA/PNG files (e.g., `C:\Textures\Compose\`).
+- **Files:** Images ending in supported suffixes (e.g., `texture_PM.png`).
+- **Adjustments:** Metallic, Roughness, AO multipliers (applied to _PM).
 
-### 5.3 Usage Steps with Examples
-1. Set "Compose Folder" to a directory with TGA/PNG files.
-2. Adjust multipliers if needed (for _PM/_NM).
-3. Click "Compose DDS".
-4. **Example**: Inputs `armor_PM_R_Metallic.png`, `armor_PM_G_Roughness.png`, `armor_PM_B_Ambient_Occlusion.png`.
-   - Output: `armor_PM.DDS` with adjusted channels (Metallic * 1.0, etc.).
-5. **Another Example**: `wall_NM.png` (normal map).
-   - Output: `wall_NM.DDS` with processed normal channels.
+### 5.3 Workflow
+1. Set **Compose Folder** and **Texconv Path**.
+2. Adjust sliders if needed.
+3. Click **Compose DDS**.
+4. View progress; outputs appear in versioned folder.
 
-### 5.4 Output Details
-- **Directory**: Versioned subfolder (e.g., `composed-dds_V1`).
-- **Files**: DDS with compression (e.g., BC1_UNORM for _PM).
-- **Naming**: Base name + suffix (e.g., `base_PM.DDS`).
-- **Adjustments**: Applied to _PM (R/G/B multipliers) and _NM (normal processing).
+### 5.4 Outputs
+- **Directory:** `composed-dds_V1` with DDS files and `report.txt`.
+- **Files:** `{base}.DDS` (e.g., `texture_PM.DDS`).
+- **Compression:** Based on suffix (e.g., BC1_UNORM for _PM).
 
-### 5.5 Technical Notes
-- **Processing**: Loads images, applies adjustments/processes normals, saves temp PNG, runs texconv.exe.
-- **Compression**: See Table 1.
-- **Temp Files**: Automatically cleaned up.
-- **Errors**: Logged if texconv fails or paths invalid.
+### 5.5 Examples
+- **Input:** `weapon_PM.png` (RGB: Metallic, Roughness, AO).
+- **Output:** `weapon_PM.DDS` (with adjustments applied).
+
+### 5.6 Troubleshooting
+- **Texconv not found:** Verify path; download if needed.
+- **Resolution mismatch:** Ensure all channels match.
+- **No files:** Confirm TGA/PNG with correct suffixes.
 
 ---
 
-## 6. UNREAL ENGINE SWIZZLER (ORM/ARM to PM)
+## 6. UNREAL ENGINE SWIZZLER (Convert ORM/ARM to PM)
 
-### 6.1 Description and Purpose
-Converts ORM/ARM/M textures (R=AO, G=Roughness, B=Metallic) to PM format (R=Metallic, G=Roughness, B=AO) with adjustable multipliers, outputting DDS files. Renamed for clarity in Unreal workflows.
+### 6.1 Purpose
+Swizzles ORM/ARM/M textures (R=AO, G=Roughness, B=Metallic) to PM format (R=Metallic, G=Roughness, B=AO), applying adjustments.
 
-### 6.2 Input Requirements
-- **Folder**: "Compose Folder" (reused from compose).
-- **File Types**: TGA/PNG.
-- **Suffixes**: _ORM, _ARM, _M, _D, _N (for conversions to _BM.DDS, _NM.DDS, _PM.DDS).
-- **Naming**: Base + suffix (e.g., `metal_M.png`).
+### 6.2 Inputs
+- **Directory:** Folder with TGA/PNG files (e.g., `texture_ORM.png`).
+- **Suffixes:** _ORM, _ARM, _M, _D, _N.
+- **Adjustments:** Sliders for multipliers.
 
-### 6.3 Usage Steps with Examples
-1. Set "Compose Folder" and adjust multipliers (e.g., Metallic 1.2, Roughness 0.8, AO 1.0).
-2. Click "UNREAL ENGINE SWIZZLER".
-3. **Example**: Input `sword_ORM.png` (R=AO, G=Roughness, B=Metallic).
-   - Output: `sword_ORM_PM.DDS` with channels swizzled and adjusted.
+### 6.3 Workflow
+1. Set paths and adjustments.
+2. Click **UNREAL ENGINE SWIZZLER**.
+3. Process groups by base name.
 
-### 6.4 Output Details
-- **Directory**: Versioned subfolder (e.g., `orm_to_pm_output_V1`).
-- **Files**: DDS (BC1_UNORM for PM).
-- **Naming**: Base + original suffix + _PM (e.g., `base_ORM_PM.DDS`).
-- **Adjustments**: Multipliers applied to channels.
+### 6.4 Outputs
+- **Directory:** `orm_to_pm_output_V1`.
+- **Files:** `{base}_{suffix}_PM.DDS` (e.g., `texture_ORM_PM.DDS`).
 
-### 6.5 Technical Notes
-- **Swizzling**: Reorders pixels (Metallic=R, Roughness=G, AO=B).
-- **Dependencies**: texconv.exe for DDS output.
-- **Errors**: Logged for load/save issues.
+### 6.5 Examples
+- **Input:** `material_ORM.png` (R=AO, G=Roughness, B=Metallic).
+- **Output:** `material_ORM_PM.DDS` (R=Metallic*adj, G=Roughness*adj, B=AO*adj).
 
-### 6.6 Buttons and Popups Related
-- **ORM/ARM to PM Info**: Popup explaining R=AO/G=Roughness/B=Metallic to R=Metallic/G=Roughness/B=AO.
+### 6.6 Troubleshooting
+- **No valid files:** Check suffixes.
+- **Subprocess errors:** Ensure texconv.exe is accessible.
 
 ---
 
 ## 7. DDC - Document Channel Compose
 
-### 7.1 Description and Purpose
-Composes DDS from channel-specific files (e.g., _metallic.png) without suffixes, detecting by filename keywords. Supports _PM, _NM, _GM, _BM.
+### 7.1 Purpose
+Assembles DDS from individual channel files (e.g., `ao.png`, `metallic.png`).
 
-### 7.2 Input Requirements
-- **Folder**: "Compose Folder".
-- **File Types**: TGA/PNG.
-- **Channel Keywords**: ao, metallic, roughness (for _PM); normal (for _NM); emissive (for _GM); base_color/albedo/etc. (for _BM).
-- **Naming**: Base + _ + channel (e.g., `car_metallic.png`).
+### 7.2 Inputs
+- **Files:** Named like `texture_ao.png`, `texture_metallic.png`.
+- **Mappings:** ao, metallic, roughness → _PM; normal → _NM; emissive → _GM; base_color → _BM.
 
-### 7.3 Usage Steps with Examples
-1. Place channel files in "Compose Folder".
-2. Click "DDC - Document Channel Compose".
-3. **Example**: `house_ao.png`, `house_metallic.png`, `house_roughness.png`.
-   - Output: `house_PM.DDS`.
+### 7.3 Workflow
+Similar to Compose DDS, but groups by base name.
 
-### 7.4 Output Details
-- **Directory**: Versioned subfolder (e.g., `ddc_output_V1`).
-- **Files**: DDS with appropriate compression.
-- **Naming**: Base + suffix (e.g., `base_PM.DDS`).
+### 7.4 Outputs
+- **Directory:** `ddc_output_V1`.
+- **Files:** `{base}_{type}.DDS` (e.g., `texture_PM.DDS`).
 
-### 7.5 Technical Notes
-- **Detection**: Case-insensitive keywords.
-- **Fallbacks**: Loads internal Blender images if file data missing.
+### 7.5 Examples
+- **Inputs:** `sword_ao.png`, `sword_metallic.png`, `sword_roughness.png`.
+- **Output:** `sword_PM.DDS`.
+
+### 7.6 Troubleshooting
+- **Missing channels:** _PM requires all three; logs will note skips.
 
 ---
 
-## 8. Additional Features
+## 8. Channel Adjustments
 
-### 8.1 Info Popups
-- **DDS Suffix Export Preset info**: Lists compression formats (Table 1).
-- **ORM/ARM to PM Info**: Explains conversion details.
+### 8.1 Overview
+Multipliers (0.0-2.0) applied during composition/swizzling.
 
-### 8.2 Channel Adjustments
-- Multipliers (0.0-2.0) for Metallic, Roughness, AO; applied in conversions.
+### 8.2 Metallic Adjust
+Increases/decreases metallic intensity in _PM outputs.
 
-### 8.3 External Links and Console Access
-- Links to DirectXTex GitHub and Patreon.
-- Console toggle for viewing debug logs.
+### 8.3 Roughness Adjust
+Adjusts surface roughness.
+
+### 8.4 AO Adjust
+Modifies ambient occlusion.
 
 ---
 
-## 9. Troubleshooting and Support
+## 9. Supported Features and Naming Conventions
 
-### 9.1 Common Issues and Solutions
-- **Invalid Path**: Ensure folders exist and are writable. Check console for errors.
-- **Texconv Errors**: Verify path; reinstall if corrupted.
-- **No Files Processed**: Confirm suffixes match (case-insensitive).
-- **Large Files**: Monitor RAM; process in batches.
-- **Warnings**: E.g., stderr from texconv logged as warnings.
+### 9.1 Suffix Keywords
+| Suffix | Input Type | Output Type | Channels |
+|--------|------------|-------------|----------|
+| _NM/_N | DDS | TGA | R, G, B, A |
+| _PM | TGA/PNG | DDS | Metallic, Roughness, AO |
+| _BM/_D | DDS/TGA/PNG | DDS/TGA | Opacity/Base Color |
+| _GM | DDS/TGA/PNG | DDS | R, G, B, A |
 
-### 9.2 Best Practices
-- Use versioned folders to avoid overwrites.
-- Test with small batches first.
-- Back up originals before editing.
-- For custom textures, ensure channel keywords are unique.
+### 9.2 Compression Formats
+- _PM, _MSK, _MSKcloth: BC1_UNORM
+- _BM, _D, _NM, _N, etc.: BC3_UNORM
 
-### 9.3 Support Resources
-- View console for detailed logs.
-- Join the free Patreon for updates: [https://www.patreon.com/pommelstrike](https://www.patreon.com/pommelstrike).
-- Report issues via Patreon or GitHub.
+### 9.3 Skin Textures Mapping
+HMVY: R=L0_HMVY_Red_Hemo, etc. (see script MAPPING).
+
+---
+
+## 10. Troubleshooting and Error Handling
+
+### 10.1 Common Errors
+- **Path issues:** Absolute paths required.
+- **File not found:** Check directories and texconv.exe.
+
+### 10.2 Debugging Tips
+- Enable console; check `report.txt`.
+
+### 10.3 Logs and Reports
+Operations logged with timestamps.
+
+---
+
+## 11. Advanced Usage and Tips
+
+### 11.1 Progress Bars
+Monitor via Blender UI.
+
+### 11.2 Versioned Output Directories
+Prevents overwrites (e.g., _V1, _V2).
+
+### 11.3 Best Practices
+- Use consistent naming; backup originals.
+
+---
+
+## 12. Frequently Asked Questions (FAQ)
+- **Q: Does it support virtual textures?** A: No, outputs are standard DDS.
+- **Q: Can I edit TGA in external software?** A: Yes, then recompose.
+
+---
+
+## 13. Credits and Support
+Created by Pommelstrike. Support via [Patreon](https://www.patreon.com/pommelstrike).
