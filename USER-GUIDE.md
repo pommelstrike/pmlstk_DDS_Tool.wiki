@@ -27,7 +27,7 @@
 **Pommelstrike's DDS Tool** is a Blender addon designed for game modders and texture artists to manipulate DDS (DirectDraw Surface) texture files efficiently. It provides tools to **decompose** DDS channels into editable TGA files, **compose** TGA/PNG files back into DDS, and **convert** Unreal Engine-style ORM/ARM/M textures to PM format with customizable adjustments. The addon supports various texture suffixes common in game development (e.g., _NM for normals, _PM for PBR materials) and automates compression using external tools.
 
 ### Key Highlights
-- **Version**: 3.6.42 (incremented for dependency removal and Blender refactor).
+- **Version**: 3.6.42 
 - **Author**: pommelstrike.
 - **Blender Compatibility**: Requires Blender 4.1.1 or later (tested on 4.1.1).
 - **Purpose**: Streamline texture workflows for modding games like Baldur's Gate 3, where DDS files are prevalent. It handles channel splitting/combining, format conversions, and adjustments to save time on repetitive tasks.
