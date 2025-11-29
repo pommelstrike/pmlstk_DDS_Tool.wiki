@@ -87,27 +87,69 @@ Key goals:
 - **Skin Texture Support:** Special handling for HMVY, CLEA, and MSK suffixes (e.g., for skin/hair textures).
 
 ### 1.3 Supported File Types and Formats
-| Channel Type                    | Document channels + Normal + AO (With Alpha)          | Unreal Engine 4 (packed)                      | Sketchfab Variants                                            | BG3 DDS Tool                                          | Supported by BG3 DDS Tool |
-|---------------------------------|-------------------------------------------------------|-----------------------------------------------|---------------------------------------------------------------|-------------------------------------------------------|---------------------------|
-| Base Color / Albedo / Diffuse   | _Base_color.png                                       | _BaseColor.png                                | _albedo.jpg, _basecolor.jpg, _diffuse.jpg                     | _BM.dds (RGB + Alpha possible)                        | Yes                       |
-| Normal                          | _Normal.png, _Normal_OpenGL.png                       | _Normal.png                                   | _normal.png, _nrm.png, _normalmap.png                         | _NM.dds (DirectX, packed G=B, B=Blue, A=Red)          | Yes                       |
-| Metallic / Metalness            | _Metallic.png                                         | packed in _OcclusionRoughnessMetallic.png (B) | _metallic.jpg, _metalness.jpg, _metal.jpg, _m.jpg             | packed in _PM.dds (R)                                 | Yes                       |
-| Roughness                       | _Roughness.png                                        | packed in _OcclusionRoughnessMetallic.png (G) | _roughness.jpg, _rough.jpg, _r.jpg                            | packed in _PM.dds (G, darker = glossier)              | Yes                       |
-| Ambient Occlusion               | _Ambient_occlusion.png, _Mixed_AO.png                 | packed in _OcclusionRoughnessMetallic.png (R) | _AO.jpg, _occlusion.jpg, _ambientocclusion.jpg, _lightmap.jpg | packed in _PM.dds (B)                                 | Yes                       |
-| Emissive / Emission             | _Emissive.png                                         | _Emissive.png                                 | _emissive.jpg, _emission.jpg, _emit.jpg                       | _GM.dds or baked into _BM                             | Yes                       |
-| Opacity / Alpha / Transparency  | _Opacity.png                                          | —                                             | _opacity.jpg, _transparency.jpg, _alpha.jpg, _mask.jpg        | Alpha in _BM.dds or separate _MSK                     | Yes                       |
-| Height / Displacement / Bump    | _Height.png                                           | —                                             | _bump.png, _bumpmap.png, _heightmap.png                       | Baked into _NM.dds                                    | Yes                       |
-| Specular / Specular F0          | —                                                     | —                                             | _specular.jpg, _spec.jpg, _s.jpg, _specularf0.jpg, _f0.jpg    | —                                                     | No                        |
-| Glossiness                      | —                                                     | —                                             | _glossiness.jpg, _glossness.jpg, _gloss.jpg, _g.jpg, _glossy.jpg | — (would require inversion to Roughness)             | No                        |
-| Cavity                          | —                                                     | —                                             | _cavity.jpg                                                   | —                                                     | No                        |
-| Subsurface Scattering           | —                                                     | —                                             | _scattering.jpg, _subsurface.jpg                              | —                                                     | No                        |
-| Subsurface Translucency / Thickness | —                                                 | —                                             | _translucency.jpg, _thickness.jpg                             | —                                                     | No                        |
-| Clear Coat                      | —                                                     | —                                             | _clearcoat.jpg                                                | Partial (_CLEA possible in some tools)                | Partial                   |
-| Clear Coat Roughness            | —                                                     | —                                             | _clearcoatroughness.jpg                                       | —                                                     | No                        |
-| Clear Coat Normal               | —                                                     | —                                             | _clearcoatnormalmap.png                                       | —                                                     | No                        |
-| Material / Dye Mask             | _User0.png, _User1.png etc. (custom)                  | —                                             | —                                                             | _MSK.dds / _MSKA.dds (colored channels)               | Yes                       |
-| Packed ORM / Physical           | —                                                     | _OcclusionRoughnessMetallic.png (R=AO, G=Rough, B=Metallic) | —                                                        | _PM.dds (R=Metallic, G=Roughness, B=AO)               | Yes                       |
+### pommelstrike's DDS Tool – Which Button Processes Which Textures?
 
+The tool has **three different composition buttons**.  
+Each button only accepts specific filename suffixes.  
+If your file does not match the exact suffixes listed below, it will be ignored by that button.
+
+#### 1. Compose DDS button  
+(For textures that are already in final BG3 format)
+
+Only these three suffixes are accepted (case-insensitive):
+
+| Input ends with     | Output file       | Compression | Processing applied                  | When to use                                      |
+|---------------------|-------------------|-------------|-------------------------------------|--------------------------------------------------|
+| _BM.tga  or _bm.png | _BM.DDS           | BC3_UNORM   | None                                | Color + Alpha textures (diffuse/albedo maps)     |
+| _PM.tga  or _pm.png | _PM.DDS           | BC1_UNORM   | Metallic/Roughness/AO multipliers   | Packed material map (R=Metallic, G=Roughness, B=AO) |
+| _NM.tga  or _nm.png | _NM.DDS           | BC3_UNORM   | Normal map repacking + OpenGL detect| Packed normal map                                |
+
+→ Anything else (_MSK, _MSKCLOTH, _D, _N, _GM, _BMA, _CLEA, _HMVY, etc.) is completely ignored by this button.
+
+#### 2. UNREAL ENGINE SWIZZLER button  
+(For Unreal Engine exports → converts to BG3 format)
+
+These suffixes are accepted (case-insensitive):
+
+| Input ends with     | Output file        | Compression | Processing applied                                   | When to use                                      |
+|---------------------|--------------------|-------------|------------------------------------------------------|--------------------------------------------------|
+| _orm.tga/png        | _ORM_PM.DDS        | BC1_UNORM   | Swizzle + multipliers (AO→B, Rough→G, Met→R)         | Standard Unreal packed ORM                       |
+| _arm.tga/png        | _ARM_PM.DDS        | BC1_UNORM   | Same as above                                        | Some Unreal projects use ARM instead of ORM      |
+| _m.tga/png          | _PM.DDS            | BC1_UNORM   | Treats R=AO, G=Rough, B=Met → swizzle + multipliers  | Short single-file material map                   |
+| _d.tga/png          | _BM.DDS            | BC3_UNORM   | Direct copy (keeps alpha)                            | Diffuse/Color map from Unreal                    |
+| _n.tga/png          | _NM.DDS            | BC3_UNORM   | Normal map repacking + OpenGL detect                 | Normal map from Unreal                           |
+
+Note: This button will also see _bm/_pm/_nm files in the folder but will skip them (does nothing with them).
+
+#### 3. DDC – Document Channel Compose button  
+(For loose separate channels – Substance Painter, Sketchfab, Quixel, etc.)
+
+This is the button that accepts the long list of naming variants.
+
+All files that share the same base name are grouped together and composed into the correct packed DDS.
+
+| Output created          | Required input files (must all be present for the same base name) | Accepted suffixes for that channel (case-insensitive, most common listed) | Compression |
+|-------------------------|--------------------------------------------------------------------|---------------------------------------------------------------------------|-------------|
+| _PM.DDS                 | Metallic + Roughness + AO                                          | Metallic: _metallic _metalness _metal _m <br>Roughness: _roughness _rough _r <br>AO: _ao _ambient_occlusion _ambientocclusion _occlusion _lightmap _mixed_ao _diffuseintensity | BC1_UNORM   |
+| _NM.DDS                 | Normal                                                             | _normal _normal_opengl _nrm _normalmap _clearcoatnormalmap                | BC3_UNORM   |
+| _GM.DDS                 | Emissive                                                           | _emissive _emission _emit                                                 | BC3_UNORM   |
+| _BM.DDS                 | Base Color / Diffuse / Albedo                                      | _albedo _basecolor _base_color _diffuse                                   | BC3_UNORM   |
+
+→ If "opengl" is anywhere in the normal filename → green channel is inverted automatically.  
+→ Multipliers (Metallic/Roughness/AO) are applied exactly like in the other buttons.
+
+### What is NOT supported (will be completely ignored by DDC)
+
+_height, _opacity, _transparency, _mask, _alpha, _specular, _glossiness, _cavity, _bump, _subsurface, _translucency, _thickness, _clearcoat, _clearcoatroughness, _user1, _user2, etc.
+
+Only the suffixes listed in the table above work.
+
+### Quick decision chart (which button to press)
+
+You have → Press this button  
+Already have _BM / _PM / _NM files → Compose DDS  
+Unreal packed textures (_orm / _arm / _m / _d / _n) → UNREAL ENGINE SWIZZLER  
+Separate channels (_roughness, _metallic, _ao, _normal, _albedo, etc.) → DDC - Document Channel Compose  
 
 All operations use Blender's image API for pixel manipulation. Outputs are non-virtual DDS for game compatibility.
 
