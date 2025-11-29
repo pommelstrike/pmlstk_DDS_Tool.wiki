@@ -93,56 +93,19 @@ The tool has **three different composition buttons**.
 Each button only accepts specific filename suffixes.  
 If your file does not match the exact suffixes listed below, it will be ignored by that button.
 
-#### 1. Compose DDS button  
-(For textures that are already in final BG3 format)
+<html>
+<body>
+<!--StartFragment--><html><head><style type="text/css"><!--br {mso-data-placement:same-cell;}--></style></head><body>
+Example Input Filename(s) | Accepted Input Suffix(es) (case-insensitive) | Output Filename Example | Compression
+-- | -- | -- | --
+ShrekPants_Metallic ShrekPants_Roughness ShrekPants_AO | Metallic: _metallic, _metalness, _metal, _m; Roughness: _roughness, _rough, _r; AO: _ao, _ambient_occlusion, _ambientocclusion, _occlusion, _lightmap, _mixed_ao, _diffuseintensity | ShrekPants_PM.DDS | BC1_UNORM
+ShrekPants_Normal | _normal, _normal_opengl, _nrm, _normalmap, _clearcoatnormalmap | ShrekPants_NM.DDS | BC3_UNORM
+ShrekPants_Emissive | _emissive, _emission, _emit | ShrekPants_GM.DDS | BC3_UNORM
+ShrekPants_BaseColor | _albedo, _basecolor, _base_color, _diffuse | ShrekPants_BM.DDS | BC3_UNORM
 
-Only these three suffixes are accepted (case-insensitive):
-
-| Input ends with     | Output file       | Compression | Processing applied                  | When to use                                      |
-|---------------------|-------------------|-------------|-------------------------------------|--------------------------------------------------|
-| _BM.tga  or _bm.png | _BM.DDS           | BC3_UNORM   | None                                | Color + Alpha textures (diffuse/albedo maps)     |
-| _PM.tga  or _pm.png | _PM.DDS           | BC1_UNORM   | Metallic/Roughness/AO multipliers   | Packed material map (R=Metallic, G=Roughness, B=AO) |
-| _NM.tga  or _nm.png | _NM.DDS           | BC3_UNORM   | Normal map repacking + OpenGL detect| Packed normal map                                |
-
-→ Anything else (_MSK, _MSKCLOTH, _D, _N, _GM, _BMA, _CLEA, _HMVY, etc.) is completely ignored by this button.
-
-#### 2. UNREAL ENGINE SWIZZLER button  
-(For Unreal Engine exports → converts to BG3 format)
-
-These suffixes are accepted (case-insensitive):
-
-| Input ends with     | Output file        | Compression | Processing applied                                   | When to use                                      |
-|---------------------|--------------------|-------------|------------------------------------------------------|--------------------------------------------------|
-| _orm.tga/png        | _ORM_PM.DDS        | BC1_UNORM   | Swizzle + multipliers (AO→B, Rough→G, Met→R)         | Standard Unreal packed ORM                       |
-| _arm.tga/png        | _ARM_PM.DDS        | BC1_UNORM   | Same as above                                        | Some Unreal projects use ARM instead of ORM      |
-| _m.tga/png          | _PM.DDS            | BC1_UNORM   | Treats R=AO, G=Rough, B=Met → swizzle + multipliers  | Short single-file material map                   |
-| _d.tga/png          | _BM.DDS            | BC3_UNORM   | Direct copy (keeps alpha)                            | Diffuse/Color map from Unreal                    |
-| _n.tga/png          | _NM.DDS            | BC3_UNORM   | Normal map repacking + OpenGL detect                 | Normal map from Unreal                           |
-
-Note: This button will also see _bm/_pm/_nm files in the folder but will skip them (does nothing with them).
-
-#### 3. DDC – Document Channel Compose button  
-(For loose separate channels – Substance Painter, Sketchfab, Quixel, etc.)
-
-This is the button that accepts the long list of naming variants.
-
-All files that share the same base name are grouped together and composed into the correct packed DDS.
-
-| Output created          | Required input files (must all be present for the same base name) | Accepted suffixes for that channel (case-insensitive, most common listed) | Compression |
-|-------------------------|--------------------------------------------------------------------|---------------------------------------------------------------------------|-------------|
-| _PM.DDS                 | Metallic + Roughness + AO                                          | Metallic: _metallic _metalness _metal _m <br>Roughness: _roughness _rough _r <br>AO: _ao _ambient_occlusion _ambientocclusion _occlusion _lightmap _mixed_ao _diffuseintensity | BC1_UNORM   |
-| _NM.DDS                 | Normal                                                             | _normal _normal_opengl _nrm _normalmap _clearcoatnormalmap                | BC3_UNORM   |
-| _GM.DDS                 | Emissive                                                           | _emissive _emission _emit                                                 | BC3_UNORM   |
-| _BM.DDS                 | Base Color / Diffuse / Albedo                                      | _albedo _basecolor _base_color _diffuse                                   | BC3_UNORM   |
-
-→ If "opengl" is anywhere in the normal filename → green channel is inverted automatically.  
-→ Multipliers (Metallic/Roughness/AO) are applied exactly like in the other buttons.
-
-### What is NOT supported (will be completely ignored by DDC)
-
-_height, _opacity, _transparency, _mask, _alpha, _specular, _glossiness, _cavity, _bump, _subsurface, _translucency, _thickness, _clearcoat, _clearcoatroughness, _user1, _user2, etc.
-
-Only the suffixes listed in the table above work.
+</body></html><!--EndFragment-->
+</body>
+</html>
 
 ### Quick decision chart (which button to press)
 
