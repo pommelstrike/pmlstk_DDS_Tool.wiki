@@ -19,8 +19,7 @@ _Albedo → _BM (alpha preserved) · _Normal → _NM (auto normal fix) · _Physi
 |----------------------------|--------------------------------|---------------------------|------------------------------|-------------|
 | ShrekPants_Albedo          | _Albedo                        | Base Color                | ShrekPants_BM.DDS            | BC3_UNORM   |
 | ShrekPants_BM              | _BM                            | Base Color                | ShrekPants_BM.DDS            | BC3_UNORM   |
-| ShrekPants_D               | _D                             | Base Color                | ShrekPants_D.DDS             | BC3_UNORM   |
-| ShrekPants_BMA             | _BMA                           | Blend Mask                | ShrekPants_BMA.DDS           | BC3_UNORM   |
+| ShrekPants_BMA             | _BMA                           | Base Color               | ShrekPants_BMA.DDS           | BC3_UNORM   |
 | Farquaad_Head_CLEA         | _CLEA                          | Character Skin            | Farquaad_Head_CLEA.DDS       | BC3_UNORM   |
 | Farquaad_Head_HMVY         | _HMVY                          | Character Skin            | Farquaad_Head_HMVY.DDS       | BC3_UNORM   |
 | ShrekPants_GM              | _GM                            | Glowmap           | ShrekPants_GM.DDS            | BC4_UNORM   |
