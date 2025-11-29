@@ -1,10 +1,10 @@
 # pommelstrike's DDS Tool – Texture Processing Reference
 
-The tool supports both .png and .tga input files for all composition buttons. All suffixes are case-insensitive.
+Input files can be either PNG or TGA format. All suffixes are processed case-insensitively.
 
 ## 1. Compose DDS Button (single-file direct conversion)
 
-This button performs direct conversion of correctly suffixed files to DDS. No channel repacking or multipliers are applied except for normal map processing on _NM/_N.
+This button directly converts any single TGA/PNG file that ends with one of the supported BG3 suffixes into the corresponding DDS file using the correct compression preset.
 
 | Example Input Filename      | Accepted Input Suffix          | Output Filename Example     | Compression   |
 |-----------------------------|--------------------------------|-----------------------------|---------------|
@@ -21,7 +21,7 @@ This button performs direct conversion of correctly suffixed files to DDS. No ch
 
 ## 2. UNREAL ENGINE SWIZZLER Button
 
-This button converts Unreal Engine packed textures to BG3 format with channel swizzling and Metallic/Roughness/AO multipliers applied.
+This button is designed for Unreal Engine exports. It automatically swizzles channels and applies Metallic/Roughness/AO multipliers where required.
 
 | Example Input Filename      | Accepted Input Suffix          | Output Filename Example     | Compression   |
 |-----------------------------|--------------------------------|-----------------------------|---------------|
@@ -30,22 +30,24 @@ This button converts Unreal Engine packed textures to BG3 format with channel sw
 | ShrekPants_m                | _m                             | ShrekPants_PM.DDS           | BC1_UNORM     |
 | ShrekPants_d                | _d                             | ShrekPants_BM.DDS           | BC3_UNORM     |
 | ShrekPants_n                | _n                             | ShrekPants_NM.DDS           | BC3_UNORM     |
+| ShrekPants_gm               | _gm                            | ShrekPants_GM.DDS           | BC4_UNORM     |
 
 ## 3. DDC – Document Channel Compose Button (loose separate channels)
 
-This button groups files that share the same base name and composes them into packed DDS files. All required channels must be present for the output to be created. Metallic/Roughness/AO multipliers and normal map processing are applied where relevant.
+This button groups all files that share the same base name and automatically packs them into the correct BG3 DDS files.  
+A _PM.DDS file is only created when Metallic + Roughness + AO are all present. All other outputs are created individually.
 
-| Example Input Filename(s)                          | Alternative Input Suffix(es) (case-insensitive)                                                                                            | Output Filename Example   | Compression   |
-|----------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|---------------------------|---------------|
-| ShrekPants_Metallic| Metallic: _metallic, _metalness, _metal, _m; 
-Roughness: _roughness, _rough, _r; 
-AO: _ao, _ambient_occlusion, _ambientocclusion, _occlusion, _lightmap, _mixed_ao, _diffuseintensity | ShrekPants_PM.DDS         | BC1_UNORM     |
-| ShrekPants_Normal                                  | _normal, _normal_opengl, _nrm, _normalmap, _clearcoatnormalmap                                                                          | ShrekPants_NM.DDS         | BC3_UNORM     |
-| ShrekPants_Emissive                                | _emissive, _emission, _emit                                                                                                              | ShrekPants_GM.DDS         | BC4_UNORM     |
-| ShrekPants_BaseColor                               | _albedo, _basecolor, _base_color, _diffuse                                                                                               | ShrekPants_BM.DDS         | BC3_UNORM     |
+| Example Input Filename      | Accepted Input Suffix                                                             | Output Filename Example     | Compression   |
+|-----------------------------|-----------------------------------------------------------------------------------|-----------------------------|---------------|
+| ShrekPants_BaseColor        | _albedo _basecolor _base_color _diffuse                                           | ShrekPants_BM.DDS           | BC3_UNORM     |
+| ShrekPants_Metallic         | _metallic _metalness _metal _m                                                    | ShrekPants_PM.DDS           | BC1_UNORM     |
+| ShrekPants_Roughness        | _roughness _rough _r                                                              | ShrekPants_PM.DDS           | BC1_UNORM     |
+| ShrekPants_AO               | _ao _ambient_occlusion _ambientocclusion _occlusion _lightmap _diffuseintensity _mixed_ao | ShrekPants_PM.DDS           | BC1_UNORM     |
+| ShrekPants_Normal           | _normal _normal_opengl _nrm _normalmap _clearcoatnormalmap                        | ShrekPants_NM.DDS           | BC3_UNORM     |
+| ShrekPants_Emissive         | _emissive _emission _emit                                                         | ShrekPants_GM.DDS           | BC4_UNORM     |
 
 ## Summary – Which button to use
 
-- Files already ending in _PM, _NM, _BM, _MSK, _MSKCLOTH, _D, _N, _BMA, _GM, _CLEA, _HMVY → **Compose DDS**  
-- Unreal packed files ending in _orm, _arm, _m, _d, _n → **UNREAL ENGINE SWIZZLER**  
-- Separate individual channels (_Metallic, _Roughness, _AO, _Normal, _BaseColor, _Emissive, etc.) → **DDC – Document Channel Compose**
+- You already have final BG3 suffixes (_PM _NM _BM _MSK _GM _CLEA _HMVY etc.) → **Compose DDS**  
+- You have Unreal packed files (_orm _arm _m _d _n _gm) → **UNREAL ENGINE SWIZZLER**  
+- You have separate loose channels (_Metallic _Roughness _AO _Normal _BaseColor _Emissive etc.) → **DDC – Document Channel Compose**
