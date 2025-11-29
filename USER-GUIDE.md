@@ -107,6 +107,8 @@ Key goals:
 | Clear Coat Normal               | —                                                     | —                                             | _clearcoatnormalmap.png                                       | —                                                     | No                        |
 | Material / Dye Mask             | _User0.png, _User1.png etc. (custom)                  | —                                             | —                                                             | _MSK.dds / _MSKA.dds (colored channels)               | Yes                       |
 | Packed ORM / Physical           | —                                                     | _OcclusionRoughnessMetallic.png (R=AO, G=Rough, B=Metallic) | —                                                        | _PM.dds (R=Metallic, G=Roughness, B=AO)               | Yes                       |
+
+
 All operations use Blender's image API for pixel manipulation. Outputs are non-virtual DDS for game compatibility.
 
 ### 1.4 Naming Conventions and Suffixes
