@@ -1,4 +1,3 @@
-```markdown
 # pommelstrike's DDS Tool – Decompose DDS Reference
 
 **Decompose DDS Channels to TGA** button  
@@ -43,8 +42,3 @@ File: Character_Body_NM.DDS | Format: BC3_UNORM | Resolution: 4096x4096 | MipMap
 Character_Body_NM.DDS: OpenGL auto-detected (avg green 0.678) - green channel inverted
 Processed Character_Body_NM: Decomposed NM channels
 ```
-
-Ready to copy-paste as a new wiki page (e.g. **Decompose-Reference.md**) alongside your main Texture Processing Reference.
-```
-
-Perfect standalone page — clean, professional, and matches the exact style/tone of your compose wiki page.
