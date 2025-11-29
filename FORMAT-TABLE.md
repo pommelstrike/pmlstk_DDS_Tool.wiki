@@ -12,7 +12,6 @@ This button directly converts any single TGA/PNG file that ends with one of the 
 | ShrekPants_MSK              | _MSK                           | ShrekPants_MSK.DDS          | BC1_UNORM     |
 | ShrekPants_MSKCLOTH         | _MSKCLOTH                      | ShrekPants_MSKCLOTH.DDS     | BC1_UNORM     |
 | ShrekPants_BM               | _BM                            | ShrekPants_BM.DDS           | BC3_UNORM     |
-| ShrekPants_D                | _D                             | ShrekPants_D.DDS            | BC3_UNORM     |
 | ShrekPants_NM               | _NM or _N                      | ShrekPants_NM.DDS           | BC3_UNORM     |
 | ShrekPants_BMA              | _BMA                           | ShrekPants_BMA.DDS          | BC3_UNORM     |
 | ShrekPants_GM               | _GM                            | ShrekPants_GM.DDS           | BC4_UNORM     |
