@@ -23,9 +23,9 @@ _Albedo → _BM (alpha preserved) · _Normal → _NM (auto normal fix) · _Physi
 | ShrekPants_BMA             | _BMA                           | Blend Mask                | ShrekPants_BMA.DDS           | BC3_UNORM   |
 | Farquaad_Head_CLEA         | _CLEA                          | Character Skin            | Farquaad_Head_CLEA.DDS       | BC3_UNORM   |
 | Farquaad_Head_HMVY         | _HMVY                          | Character Skin            | Farquaad_Head_HMVY.DDS       | BC3_UNORM   |
-| ShrekPants_GM              | _GM                            | Glow / Emissive           | ShrekPants_GM.DDS            | BC4_UNORM   |
-| ShrekPants_MSK             | _MSK                           | Tint Mask                 | ShrekPants_MSK.DDS           | BC1_UNORM   |
-| ShrekPants_MSKCLOTH        | _MSKCLOTH                      | Tint Mask (Cloth)         | ShrekPants_MSKCLOTH.DDS      | BC1_UNORM   |
+| ShrekPants_GM              | _GM                            | Glowmap           | ShrekPants_GM.DDS            | BC4_UNORM   |
+| ShrekPants_MSK             | _MSK                           | Mask                 | ShrekPants_MSK.DDS           | BC1_UNORM   |
+| ShrekPants_MSKCLOTH        | _MSKCLOTH                      | DYE Mask Armor         | ShrekPants_MSKCLOTH.DDS      | BC1_UNORM   |
 | ShrekPants_Normal          | _Normal                        | Normal Map                | ShrekPants_NM.DDS            | BC3_UNORM   |
 | ShrekPants_NM              | _NM, _N                        | Normal Map                | ShrekPants_NM.DDS            | BC3_UNORM   |
 | ShrekPants_Physical        | _Physical                      | Physical Map              | ShrekPants_PM.DDS            | BC1_UNORM   |
