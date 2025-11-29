@@ -35,7 +35,7 @@ This button converts Unreal Engine packed textures to BG3 format with channel sw
 
 This button groups files that share the same base name and composes them into packed DDS files. All required channels must be present for the output to be created. Metallic/Roughness/AO multipliers and normal map processing are applied where relevant.
 
-| Example Input Filename(s)                          | Accepted Input Suffix(es) (case-insensitive)                                                                                            | Output Filename Example   | Compression   |
+| Example Input Filename(s)                          | Alternative Input Suffix(es) (case-insensitive)                                                                                            | Output Filename Example   | Compression   |
 |----------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|---------------------------|---------------|
 | ShrekPants_Metallic<br>ShrekPants_Roughness<br>ShrekPants_AO | Metallic: _metallic, _metalness, _metal, _m; Roughness: _roughness, _rough, _r; AO: _ao, _ambient_occlusion, _ambientocclusion, _occlusion, _lightmap, _mixed_ao, _diffuseintensity | ShrekPants_PM.DDS         | BC1_UNORM     |
 | ShrekPants_Normal                                  | _normal, _normal_opengl, _nrm, _normalmap, _clearcoatnormalmap                                                                          | ShrekPants_NM.DDS         | BC3_UNORM     |
