@@ -1,6 +1,11 @@
 # pommelstrike's DDS Tool – Texture Processing Reference
 
 Input files can be either PNG or TGA format. All suffixes are processed case-insensitively.
+## Which button to use?
+
+- You already have final BG3 suffixes (_PM _NM _BM _MSK _GM _CLEA _HMVY etc.) → **Compose DDS**  
+- You have Unreal packed files (_orm _arm _m _d _n _gm) → **UNREAL ENGINE SWIZZLER**  
+- You have separate loose channels ( SKETCHFAB, Substance Painter, FAB.com, etc) (_Metallic _Roughness _AO _Normal _BaseColor _Emissive etc.) → **DDC – Document Channel Compose**
 
 ## 1. Compose DDS Button (single-file direct conversion)
 
@@ -12,6 +17,7 @@ This button directly converts any single TGA/PNG file that ends with one of the 
 | ShrekPants_MSK              | _MSK                           | ShrekPants_MSK.DDS          | BC1_UNORM     |
 | ShrekPants_MSKCLOTH         | _MSKCLOTH                      | ShrekPants_MSKCLOTH.DDS     | BC1_UNORM     |
 | ShrekPants_BM               | _BM                            | ShrekPants_BM.DDS           | BC3_UNORM     |
+| ShrekPants_D                | _D                             | ShrekPants_D.DDS            | BC3_UNORM     |
 | ShrekPants_NM               | _NM or _N                      | ShrekPants_NM.DDS           | BC3_UNORM     |
 | ShrekPants_BMA              | _BMA                           | ShrekPants_BMA.DDS          | BC3_UNORM     |
 | ShrekPants_GM               | _GM                            | ShrekPants_GM.DDS           | BC4_UNORM     |
@@ -34,19 +40,14 @@ This button is designed for Unreal Engine exports. It automatically swizzles cha
 ## 3. DDC – Document Channel Compose Button (loose separate channels)
 
 This button groups all files that share the same base name and automatically packs them into the correct BG3 DDS files.  
-A _PM.DDS file is only created when Metallic + Roughness + AO are all present. All other outputs are created individually.
+A _PM.DDS file is only created when Metallic + Roughness + AO channels are all present.
 
-| Example Input Filename      | Accepted Input Suffix                                                             | Output Filename Example     | Compression   |
-|-----------------------------|-----------------------------------------------------------------------------------|-----------------------------|---------------|
-| ShrekPants_BaseColor        | _albedo _basecolor _base_color _diffuse                                           | ShrekPants_BM.DDS           | BC3_UNORM     |
-| ShrekPants_Metallic         | _metallic _metalness _metal _m                                                    | ShrekPants_PM.DDS           | BC1_UNORM     |
-| ShrekPants_Roughness        | _roughness _rough _r                                                              | ShrekPants_PM.DDS           | BC1_UNORM     |
-| ShrekPants_AO               | _ao _ambient_occlusion _ambientocclusion _occlusion _lightmap _diffuseintensity _mixed_ao | ShrekPants_PM.DDS           | BC1_UNORM     |
-| ShrekPants_Normal           | _normal _normal_opengl _nrm _normalmap _clearcoatnormalmap                        | ShrekPants_NM.DDS           | BC3_UNORM     |
-| ShrekPants_Emissive         | _emissive _emission _emit                                                         | ShrekPants_GM.DDS           | BC4_UNORM     |
+| Example Input Filename      | Alternative Input Suffix                                                  | MaterialResource Group | Output Filename Example     | Compression   |
+|-----------------------------|---------------------------------------------------------------------------|------------------------|-----------------------------|---------------|
+| ShrekPants_BaseColor        | _albedo _basecolor _base_color _diffuse                                   | basecolor              | ShrekPants_BM.DDS           | BC3_UNORM     |
+| ShrekPants_Metallic         | _metallic _metalness _metal _m                                            | physical map           | ShrekPants_PM.DDS           | BC1_UNORM     |
+| ShrekPants_Roughness        | _roughness _rough _r                                                      | physical map           | ShrekPants_PM.DDS           | BC1_UNORM     |
+| ShrekPants_AO               | _ao _ambient_occlusion _ambientocclusion _occlusion _lightmap _diffuseintensity _mixed_ao | physical map           | ShrekPants_PM.DDS           | BC1_UNORM     |
+| ShrekPants_Normal           | _normal _normal_opengl _nrm _normalmap _clearcoatnormalmap                 | normal map             | ShrekPants_NM.DDS           | BC3_UNORM     |
+| ShrekPants_Emissive         | _emissive _emission _emit                                                 | glow map               | ShrekPants_GM.DDS           | BC4_UNORM     |
 
-## Summary – Which button to use
-
-- You already have final BG3 suffixes (_PM _NM _BM _MSK _GM _CLEA _HMVY etc.) → **Compose DDS**  
-- You have Unreal packed files (_orm _arm _m _d _n _gm) → **UNREAL ENGINE SWIZZLER**  
-- You have separate loose channels (_Metallic _Roughness _AO _Normal _BaseColor _Emissive etc.) → **DDC – Document Channel Compose**
