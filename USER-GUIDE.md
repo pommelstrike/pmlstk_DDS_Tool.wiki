@@ -87,33 +87,26 @@ Key goals:
 - **Skin Texture Support:** Special handling for HMVY, CLEA, and MSK suffixes (e.g., for skin/hair textures).
 
 ### 1.3 Supported File Types and Formats
-<html>
-<body>
-<!--StartFragment--><html><head><style type="text/css"><!--br {mso-data-placement:same-cell;}--></style></head><body>
-Channel Type | Document channels + Normal + AO (With Alpha) | Unreal Engine 4 (packed) | Sketchfab Variants | BG3 DDS Tool | Supported by BG3 DDS Tool
--- | -- | -- | -- | -- | --
-Base Color / Albedo / Diffuse | _Base_color.png | _BaseColor.png | _albedo.jpg, _basecolor.jpg, _diffuse.jpg | _BM.dds (RGB + Alpha possible) | Yes
-Normal | _Normal.png, _Normal_OpenGL.png | _Normal.png | _normal.png, _nrm.png, _normalmap.png | _NM.dds (DirectX, packed G=B, B=Blue, A=Red) | Yes
-Metallic / Metalness | _Metallic.png | packed in _OcclusionRoughnessMetallic.png (B) | _metallic.jpg, _metalness.jpg, _metal.jpg, _m.jpg | packed in _PM.dds (R) | Yes
-Roughness | _Roughness.png | packed in _OcclusionRoughnessMetallic.png (G) | _roughness.jpg, _rough.jpg, _r.jpg | packed in _PM.dds (G, darker = glossier) | Yes
-Ambient Occlusion | _Ambient_occlusion.png, _Mixed_AO.png | packed in _OcclusionRoughnessMetallic.png (R) | _AO.jpg, _occlusion.jpg, _ambientocclusion.jpg, _lightmap.jpg | packed in _PM.dds (B) | Yes
-Emissive / Emission | _Emissive.png | _Emissive.png | _emissive.jpg, _emission.jpg, _emit.jpg | _GM.dds or baked into _BM | Yes
-Opacity / Alpha / Transparency | _Opacity.png | — | _opacity.jpg, _transparency.jpg, _alpha.jpg, _mask.jpg | Alpha in _BM.dds or separate _MSK | Yes
-Height / Displacement / Bump | _Height.png | — | _bump.png, _bumpmap.png, _heightmap.png | Baked into _NM.dds | Yes
-Specular / Specular F0 | — | — | _specular.jpg, _spec.jpg, _s.jpg, _specularf0.jpg, _f0.jpg | — | No
-Glossiness | — | — | _glossiness.jpg, _glossness.jpg, _gloss.jpg, _g.jpg, _glossy.jpg | — (would require inversion to Roughness) | No
-Cavity | — | — | _cavity.jpg | — | No
-Subsurface Scattering | — | — | _scattering.jpg, _subsurface.jpg | — | No
-Subsurface Translucency / Thickness | — | — | _translucency.jpg, _thickness.jpg | — | No
-Clear Coat | — | — | _clearcoat.jpg | Partial (_CLEA possible in some tools) | Partial
-Clear Coat Roughness | — | — | _clearcoatroughness.jpg | — | No
-Clear Coat Normal | — | — | _clearcoatnormalmap.png | — | No
-Material / Dye Mask | _User0.png, _User1.png etc. (custom) | — | — | _MSK.dds / _MSKA.dds (colored channels) | Yes
-Packed ORM / Physical | — | _OcclusionRoughnessMetallic.png (R=AO, G=Rough, B=Metallic) | — | _PM.dds (R=Metallic, G=Roughness, B=AO) | Yes
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+| Channel Type                    | Document channels + Normal + AO (With Alpha)          | Unreal Engine 4 (packed)                      | Sketchfab Variants                                            | BG3 DDS Tool                                          | Supported by BG3 DDS Tool |
+|---------------------------------|-------------------------------------------------------|-----------------------------------------------|---------------------------------------------------------------|-------------------------------------------------------|---------------------------|
+| Base Color / Albedo / Diffuse   | _Base_color.png                                       | _BaseColor.png                                | _albedo.jpg, _basecolor.jpg, _diffuse.jpg                     | _BM.dds (RGB + Alpha possible)                        | Yes                       |
+| Normal                          | _Normal.png, _Normal_OpenGL.png                       | _Normal.png                                   | _normal.png, _nrm.png, _normalmap.png                         | _NM.dds (DirectX, packed G=B, B=Blue, A=Red)          | Yes                       |
+| Metallic / Metalness            | _Metallic.png                                         | packed in _OcclusionRoughnessMetallic.png (B) | _metallic.jpg, _metalness.jpg, _metal.jpg, _m.jpg             | packed in _PM.dds (R)                                 | Yes                       |
+| Roughness                       | _Roughness.png                                        | packed in _OcclusionRoughnessMetallic.png (G) | _roughness.jpg, _rough.jpg, _r.jpg                            | packed in _PM.dds (G, darker = glossier)              | Yes                       |
+| Ambient Occlusion               | _Ambient_occlusion.png, _Mixed_AO.png                 | packed in _OcclusionRoughnessMetallic.png (R) | _AO.jpg, _occlusion.jpg, _ambientocclusion.jpg, _lightmap.jpg | packed in _PM.dds (B)                                 | Yes                       |
+| Emissive / Emission             | _Emissive.png                                         | _Emissive.png                                 | _emissive.jpg, _emission.jpg, _emit.jpg                       | _GM.dds or baked into _BM                             | Yes                       |
+| Opacity / Alpha / Transparency  | _Opacity.png                                          | —                                             | _opacity.jpg, _transparency.jpg, _alpha.jpg, _mask.jpg        | Alpha in _BM.dds or separate _MSK                     | Yes                       |
+| Height / Displacement / Bump    | _Height.png                                           | —                                             | _bump.png, _bumpmap.png, _heightmap.png                       | Baked into _NM.dds                                    | Yes                       |
+| Specular / Specular F0          | —                                                     | —                                             | _specular.jpg, _spec.jpg, _s.jpg, _specularf0.jpg, _f0.jpg    | —                                                     | No                        |
+| Glossiness                      | —                                                     | —                                             | _glossiness.jpg, _glossness.jpg, _gloss.jpg, _g.jpg, _glossy.jpg | — (would require inversion to Roughness)             | No                        |
+| Cavity                          | —                                                     | —                                             | _cavity.jpg                                                   | —                                                     | No                        |
+| Subsurface Scattering           | —                                                     | —                                             | _scattering.jpg, _subsurface.jpg                              | —                                                     | No                        |
+| Subsurface Translucency / Thickness | —                                                 | —                                             | _translucency.jpg, _thickness.jpg                             | —                                                     | No                        |
+| Clear Coat                      | —                                                     | —                                             | _clearcoat.jpg                                                | Partial (_CLEA possible in some tools)                | Partial                   |
+| Clear Coat Roughness            | —                                                     | —                                             | _clearcoatroughness.jpg                                       | —                                                     | No                        |
+| Clear Coat Normal               | —                                                     | —                                             | _clearcoatnormalmap.png                                       | —                                                     | No                        |
+| Material / Dye Mask             | _User0.png, _User1.png etc. (custom)                  | —                                             | —                                                             | _MSK.dds / _MSKA.dds (colored channels)               | Yes                       |
+| Packed ORM / Physical           | —                                                     | _OcclusionRoughnessMetallic.png (R=AO, G=Rough, B=Metallic) | —                                                        | _PM.dds (R=Metallic, G=Roughness, B=AO)               | Yes                       |
 All operations use Blender's image API for pixel manipulation. Outputs are non-virtual DDS for game compatibility.
 
 ### 1.4 Naming Conventions and Suffixes
