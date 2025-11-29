@@ -37,7 +37,9 @@ This button groups files that share the same base name and composes them into pa
 
 | Example Input Filename(s)                          | Alternative Input Suffix(es) (case-insensitive)                                                                                            | Output Filename Example   | Compression   |
 |----------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|---------------------------|---------------|
-| ShrekPants_Metallic<br>ShrekPants_Roughness<br>ShrekPants_AO | Metallic: _metallic, _metalness, _metal, _m; Roughness: _roughness, _rough, _r; AO: _ao, _ambient_occlusion, _ambientocclusion, _occlusion, _lightmap, _mixed_ao, _diffuseintensity | ShrekPants_PM.DDS         | BC1_UNORM     |
+| ShrekPants_Metallic| Metallic: _metallic, _metalness, _metal, _m; 
+Roughness: _roughness, _rough, _r; 
+AO: _ao, _ambient_occlusion, _ambientocclusion, _occlusion, _lightmap, _mixed_ao, _diffuseintensity | ShrekPants_PM.DDS         | BC1_UNORM     |
 | ShrekPants_Normal                                  | _normal, _normal_opengl, _nrm, _normalmap, _clearcoatnormalmap                                                                          | ShrekPants_NM.DDS         | BC3_UNORM     |
 | ShrekPants_Emissive                                | _emissive, _emission, _emit                                                                                                              | ShrekPants_GM.DDS         | BC4_UNORM     |
 | ShrekPants_BaseColor                               | _albedo, _basecolor, _base_color, _diffuse                                                                                               | ShrekPants_BM.DDS         | BC3_UNORM     |
